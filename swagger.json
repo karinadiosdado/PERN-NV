@@ -1,0 +1,332 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API REST Productos",
+    "version": "1.0.0",
+    "description": "Documentación de los endpoints CRUD del módulo de Productos."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4002"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Products",
+      "description": "Endpoints del módulo de productos"
+    }
+  ],
+  "paths": {
+    "/api/products": {
+      "get": {
+        "summary": "GetAllProducts",
+        "description": "Obtiene el listado completo de productos registrados.",
+        "tags": [
+          "Products"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK - Listado de productos obtenido correctamente.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Monitor Curvo 27 Pulgadas",
+                      "price": 349.99,
+                      "availability": true
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "PostProducto",
+        "description": "Crea un nuevo producto en la base de datos.",
+        "tags": [
+          "Products"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "number"
+                  },
+                  "availability": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "name": "Teclado Mecánico RGB",
+                "price": 89.99,
+                "availability": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created - Producto creado exitosamente.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": 2,
+                    "name": "Teclado Mecánico RGB",
+                    "price": 89.99,
+                    "availability": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Datos inválidos o campos obligatorios vacíos.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "msg": "El nombre de producto no puede ir vacio",
+                      "path": "name"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "summary": "GetAProduct",
+        "description": "Obtiene el detalle de un producto específico por su ID.",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ID numérico del producto a consultar.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK - Producto encontrado.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "name": "Monitor Curvo 27 Pulgadas",
+                    "price": 349.99,
+                    "availability": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - El ID proporcionado no es válido.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "msg": "ID no valido",
+                      "path": "id"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Producto no encontrado.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Producto no encontrado"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "PutProduct",
+        "description": "Actualiza todos los datos de un producto existente por su ID.",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ID numérico del producto a actualizar.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price",
+                  "availability"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "number"
+                  },
+                  "availability": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "name": "Teclado Mecánico RGB Pro",
+                "price": 109.5,
+                "availability": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK - Producto actualizado exitosamente.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "name": "Teclado Mecánico RGB Pro",
+                    "price": 109.5,
+                    "availability": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - ID inválido o datos del producto incorrectos."
+          },
+          "404": {
+            "description": "Not Found - Producto no encontrado.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Producto no encontrado"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "PatchAvailabilityProduct",
+        "description": "Cambia únicamente el estado de disponibilidad del producto.",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ID numérico del producto a modificar.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "availability"
+                ],
+                "properties": {
+                  "availability": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "availability": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK - Disponibilidad actualizada exitosamente.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "name": "Teclado Mecánico RGB Pro",
+                    "price": 109.5,
+                    "availability": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - ID inválido o valor de disponibilidad no booleano."
+          },
+          "404": {
+            "description": "Not Found - Producto no encontrado.",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Producto no encontrado"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}
